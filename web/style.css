@@ -1,0 +1,117 @@
+/* Steel grey room, white printed labels, and the blue that food factories use for gloves and plasters. */
+:root {
+  --ink: #10222e;
+  --quiet: #4a5b67;
+  --steel: #e4eaed;
+  --line: #b4c0c8;
+  --edge: #6b7c88;
+  --blue: #0a4f9e;
+  --red: #b42318;
+  color: var(--ink);
+  background: var(--steel);
+  overflow-wrap: anywhere;
+  font: 1.0625rem/1.5 Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+}
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+ul { list-style: none; }
+a { color: var(--blue); }
+.page { max-width: 68rem; margin: 0 auto; padding-inline: 1rem; }
+.quiet { color: var(--quiet); white-space: nowrap; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h2:focus-visible { outline: 0; }
+
+/* Controls */
+button, input, select, .main-button { font: inherit; min-height: 2.75rem; border-radius: 3px; }
+button { padding: 0.25rem 0.9rem; border: 1px solid var(--blue); background: #fff; color: var(--blue); cursor: pointer; }
+button:hover { background: #e3edf8; }
+.main-button { display: inline-flex; align-items: center; padding: 0.25rem 1.25rem; border: 1px solid var(--blue); background: var(--blue); color: #fff; text-decoration: none; }
+.main-button:hover { background: #083c79; }
+input:not([type='radio']), select { width: 100%; padding: 0.25rem 0.7rem; border: 1px solid var(--edge); background: #fff; color: var(--ink); }
+.code { min-height: 1.75rem; padding: 0 0.5rem; border: 1px solid var(--ink); color: var(--ink); font: 600 0.95rem/1.6 ui-monospace, Consolas, monospace; }
+.error:not(:empty), .saved { margin: 1rem 0; padding: 0.75rem 1rem; background: #fff; border: 2px solid var(--red); color: var(--red); }
+.saved { border-color: var(--blue); color: var(--ink); }
+
+/* Top band */
+header { background: var(--blue); color: #fff; }
+header .page { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; padding-top: 1rem; }
+h1 { font-size: 1.5rem; }
+nav { display: flex; gap: 0.25rem; margin-left: auto; }
+nav button { border: 0; border-radius: 3px 3px 0 0; background: transparent; color: #fff; }
+nav button:hover { background: #083c79; }
+nav button[aria-current] { background: var(--steel); color: var(--ink); }
+header :focus-visible { outline-color: #fff; outline-offset: -4px; }
+nav button[aria-current]:focus-visible { outline-color: var(--ink); }
+main { padding-block: 2rem 4rem; }
+
+/* Question */
+.ask { display: grid; gap: 1.5rem 3rem; }
+legend { padding: 0; font-weight: 700; }
+.option { display: flex; gap: 0.75rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.option input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; accent-color: var(--blue); flex: none; }
+.code-field { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.5rem; align-content: start; }
+.code-field label, .code-field p { grid-column: 1 / -1; }
+.code-field label { font-weight: 700; }
+.code-field input { font: 600 1.25rem ui-monospace, Consolas, monospace; text-transform: uppercase; }
+
+/* Answer */
+.result { display: grid; gap: 2.5rem 3rem; margin-top: 2.5rem; }
+.label { background: #fff; border: 3px solid var(--ink); border-radius: 6px; }
+.label > p, .label > button { margin: 0.5rem 1rem 0; }
+.label > button { margin-bottom: 1rem; }
+.label .big-code { margin-top: 0; font: 700 3.25rem/1 ui-monospace, Consolas, monospace; letter-spacing: -0.03em; }
+.label .label-name { margin-bottom: 0.75rem; font-size: 1.25rem; }
+.label dl { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid var(--ink); }
+.label dl div { padding: 0.4rem 1rem; }
+.label dl div:nth-child(even) { border-left: 1px solid var(--ink); }
+.label dl div:nth-child(n + 3) { border-top: 1px solid var(--ink); }
+.label dl div:last-child:nth-child(odd) { grid-column: 1 / -1; border-bottom: 1px solid var(--ink); }
+dt { font-size: 0.875rem; color: var(--quiet); }
+.answer { align-self: center; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.25rem); margin-bottom: 1rem; }
+.figure { padding: 0.35rem 0 0.35rem 1rem; border-left: 8px solid; margin-top: 0.75rem; }
+.figure strong { font-size: 1.6rem; }
+.shipped-figure { border-color: var(--red); }
+.stock-figure { border-left-style: double; border-color: var(--blue); }
+
+.chain { overflow-x: auto; margin: -6px; padding: 6px; } /* a very long chain scrolls here, not the whole page */
+.chain .name { display: inline-block; } /* a name moves to the next line whole */
+.chain ul { margin-left: 0.8rem; }
+.chain li { position: relative; padding: 0.2rem 0; }
+.chain ul li { padding-left: 1.1rem; }
+.chain ul li::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; border-left: 2px solid var(--edge); }
+.chain ul li:last-child::before { height: 1.1rem; }
+.chain ul li::after { content: ''; position: absolute; left: 0; top: 1.1rem; width: 0.9rem; border-top: 2px solid var(--edge); }
+
+.rows li { padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.rows + .main-button { margin-top: 0.75rem; }
+.weights { display: grid; gap: 0.4rem 1.5rem; align-items: center; }
+.bar { display: flex; height: 1.1rem; border: 1px solid var(--ink); background: #fff; }
+.bar span { flex-basis: 0; }
+.amounts { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: 0.95rem; }
+.amounts i { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.35rem; border: 1px solid var(--ink); }
+.shipped { background: var(--red); }
+.used { background: repeating-linear-gradient(45deg, #fff 0 3px, var(--edge) 3px 5px); }
+.stock { background: #8fbce8; }
+
+/* Record a batch */
+.record { max-width: 46rem; }
+.record label { display: block; font-weight: 700; }
+.record input, .record select { font-weight: 400; }
+.fields { display: grid; gap: 1rem 1.5rem; margin-bottom: 1.5rem; }
+.ingredient { display: grid; gap: 0.5rem 1rem; padding: 0.75rem 0 1rem; border-top: 1px solid var(--line); }
+.ingredient legend { float: left; } /* keeps the legend inside the box, under the line */
+.ingredient p { grid-column: 1 / -1; }
+.record .main-button { margin-top: 1rem; }
+
+@media (min-width: 48rem) {
+  .ask, .result { grid-template-columns: 1fr 1fr; }
+  .wide { grid-column: 1 / -1; }
+  .fields { grid-template-columns: 1fr 1fr; }
+  .ingredient { grid-template-columns: 1fr 1fr auto; align-items: end; }
+  .ingredient legend { grid-column: 1 / -1; }
+  .weights { grid-template-columns: 15rem 1fr 21.5rem; }
+}

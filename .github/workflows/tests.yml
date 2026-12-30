@@ -1,0 +1,38 @@
+name: tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest # Chrome is already installed on this machine
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t batch-trace .
+      - run: docker run -d --name app -p 3000:3000 batch-trace
+      - name: The container answers, and does not run as root
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors "http://localhost:3000/api/trace?code=L-109"
+          test "$(docker exec app id -un)" = node
+      - if: failure()
+        run: docker logs app
